@@ -1,0 +1,984 @@
+/* ===============================
+GLOBAL RESET & MODERN BASE
+=============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+  color: #0a0c10;
+  line-height: 1.5;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+/* ===============================
+NAVBAR - ELEVATED & CLEAN
+=============================== */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  color: white;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar div:first-child {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff, #94a3b8);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+}
+
+.navbar a {
+  color: #e0e7ff;
+  margin-left: 1.8rem;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: 0.2s ease;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar a:hover {
+  color: #38bdf8;
+  border-bottom-color: #38bdf8;
+  transform: translateY(-1px);
+}
+
+/* ===============================
+MAIN CONTAINER
+=============================== */
+
+.container {
+  padding: 2rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 100px; /* Space for floating compare button */
+}
+
+h2 {
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+  font-size: 1.8rem;
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  letter-spacing: -0.3px;
+  border-left: 5px solid #2563eb;
+  padding-left: 1rem;
+}
+
+/* ===============================
+FILTER SECTION - MODERN CARD
+=============================== */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  padding: 1.5rem 2rem;
+  border-radius: 28px;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.5rem;
+}
+
+.filters label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #334155;
+}
+
+.filters select {
+  padding: 0.7rem 1rem;
+  border-radius: 60px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  font-weight: 500;
+  min-width: 160px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.filters select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.filters button {
+  padding: 0.7rem 1.6rem;
+  background: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 60px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.filters button:hover {
+  background: #0f172a;
+  transform: scale(0.98);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+/* ===============================
+COURSE GRID - REFINED
+=============================== */
+
+#courses,
+#courseList {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.8rem;
+}
+
+/* ===============================
+COURSE CARD - PREMIUM (FIXED BOXES)
+=============================== */
+
+.course-card {
+  background: white;
+  padding: 1.75rem;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  border: 2px solid rgba(203, 213, 225, 0.5);
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  justify-content: space-between;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.2);
+  border-color: #2563eb;
+}
+
+/* Selected state for course cards */
+.course-card.selected {
+  border-color: #059669;
+  background: linear-gradient(145deg, #f0fdf4, #ffffff);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2), 0 24px 40px -12px rgba(0, 0, 0, 0.15);
+}
+
+.course-card input[type="checkbox"] {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  transform: scale(1.4);
+  accent-color: #059669;
+  cursor: pointer;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.course-card h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  padding-right: 2.5rem;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.course-card p {
+  font-size: 0.9rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+/* Course card details section */
+.course-card .course-details {
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.course-card .course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.course-card .course-meta span {
+  display: inline-flex;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 0.35rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.course-card .course-meta span.price {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.course-card .course-meta span.rating {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.course-card .course-meta span.level {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+/* Quiz button in course card */
+.course-card .quiz-btn {
+  margin-top: auto;
+  padding: 0.85rem 1.5rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  font-size: 0.95rem;
+  text-align: center;
+  width: 100%;
+}
+
+.course-card .quiz-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* ===============================
+QUIZ CARDS - SEPARATE BOXES
+=============================== */
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.8rem;
+  margin-top: 2rem;
+}
+
+.quiz-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  min-height: 220px;
+  transition: all 0.25s cubic-bezier(0.2, 0, 0, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.quiz-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+}
+
+.quiz-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.18);
+  border-color: #2563eb;
+}
+
+.quiz-card h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.quiz-card p {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.quiz-card .quiz-info {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.quiz-card .quiz-info span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #f8fafc;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.quiz-card .take-quiz-btn {
+  margin-top: auto;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+  font-size: 1rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.quiz-card .take-quiz-btn:hover {
+  background: linear-gradient(135deg, #6d28d9, #5b21b6);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(124, 58, 237, 0.45);
+}
+
+.quiz-card .take-quiz-btn::after {
+  content: '→';
+  font-size: 1.1rem;
+  transition: transform 0.2s;
+}
+
+.quiz-card .take-quiz-btn:hover::after {
+  transform: translateX(4px);
+}
+
+/* ===============================
+GLOBAL BUTTONS (PRIMARY & COMPARE)
+=============================== */
+
+button {
+  padding: 0.75rem 1.6rem;
+  background: #0f172a;
+  color: white;
+  border: none;
+  border-radius: 60px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  font-size: 0.9rem;
+}
+
+button:hover {
+  background: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+}
+
+/* ===============================
+FLOATING COMPARE BUTTON - FIXED
+=============================== */
+
+#compareBtn,
+.compare-btn-floating {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, #059669, #047857);
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  border-radius: 50px;
+  z-index: 999;
+  box-shadow: 0 8px 30px rgba(5, 150, 105, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: pulse-glow 2s infinite;
+}
+
+#compareBtn:hover,
+.compare-btn-floating:hover {
+  background: linear-gradient(135deg, #047857, #065f46);
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(5, 150, 105, 0.5);
+}
+
+#compareBtn::before,
+.compare-btn-floating::before {
+  content: '⚖️';
+  font-size: 1.2rem;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 8px 30px rgba(5, 150, 105, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 40px rgba(5, 150, 105, 0.6), 0 0 20px rgba(5, 150, 105, 0.3);
+  }
+}
+
+/* Selection counter badge on compare button */
+#compareBtn .selection-count,
+.compare-btn-floating .selection-count {
+  background: white;
+  color: #059669;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-left: 0.5rem;
+}
+
+/* ===============================
+COMPARE SECTION - CARD-BASED LAYOUT
+=============================== */
+
+#result {
+  margin-top: 3.5rem;
+  background: transparent;
+  scroll-margin-top: 100px;
+}
+
+#result h3 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  justify-content: center;
+}
+
+#result h3::before {
+  content: '📊';
+  font-size: 1.5rem;
+}
+
+/* ===============================
+COMPARISON CARDS - MODERN ALTERNATIVE
+=============================== */
+
+.comparison-container {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.comparison-card {
+  background: white;
+  border-radius: 28px;
+  padding: 2rem;
+  min-width: 320px;
+  max-width: 400px;
+  flex: 1;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+  border: 2px solid #e2e8f0;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.comparison-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 50px -12px rgba(0, 0, 0, 0.18);
+}
+
+.comparison-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+}
+
+.comparison-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+}
+
+.comparison-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.comparison-card .card-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #f1f5f9;
+  margin-bottom: 1.5rem;
+}
+
+.comparison-card .card-header h4 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+.comparison-card .card-header .provider {
+  font-size: 0.9rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.comparison-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.comparison-card .attribute-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  background: #f8fafc;
+  border-radius: 14px;
+  transition: all 0.2s;
+}
+
+.comparison-card .attribute-row:hover {
+  background: #f1f5f9;
+}
+
+.comparison-card .attribute-row .label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.comparison-card .attribute-row .value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Highlight best values */
+.comparison-card .attribute-row.best {
+  background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+  border: 2px solid #22c55e;
+}
+
+.comparison-card .attribute-row.best .value {
+  color: #15803d;
+}
+
+.comparison-card .attribute-row.best::after {
+  content: '✓ Best';
+  font-size: 0.7rem;
+  background: #22c55e;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-left: 0.5rem;
+}
+
+/* ===============================
+COMPARISON TABLE - FIXED VERSION
+=============================== */
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+  border: 1px solid #eef2ff;
+  margin-top: 2rem;
+}
+
+#result table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  min-width: 700px;
+}
+
+/* Table header */
+#result thead {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+}
+
+#result th {
+  padding: 1.25rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  letter-spacing: 0.3px;
+  color: white;
+  border-bottom: 3px solid #2563eb;
+}
+
+#result th:first-child {
+  text-align: left;
+  background: linear-gradient(135deg, #1e293b, #334155);
+  border-radius: 28px 0 0 0;
+  min-width: 140px;
+}
+
+#result th:last-child {
+  border-radius: 0 28px 0 0;
+}
+
+/* Table body */
+#result tbody tr {
+  transition: all 0.2s;
+}
+
+#result tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+#result tbody tr:hover {
+  background: #fef3c7;
+}
+
+#result td {
+  padding: 1.1rem 1.5rem;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
+  font-weight: 500;
+}
+
+#result td:first-child {
+  text-align: left;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  border-right: 2px solid #e2e8f0;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+#result tbody tr:last-child td {
+  border-bottom: none;
+}
+
+#result tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 28px;
+}
+
+/* Highlight cells */
+.highlight {
+  background: linear-gradient(135deg, #bbf7d0, #86efac) !important;
+  font-weight: 800;
+  color: #065f46 !important;
+  position: relative;
+}
+
+.highlight::before {
+  content: '★';
+  margin-right: 0.3rem;
+  color: #22c55e;
+}
+
+/* ===============================
+EMPTY STATE MESSAGE
+=============================== */
+
+#courses p,
+#courseList p,
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #64748b;
+  background: linear-gradient(145deg, #f1f5f9, #e2e8f0);
+  padding: 3rem 2rem;
+  border-radius: 28px;
+  font-weight: 500;
+  border: 2px dashed #cbd5e1;
+}
+
+/* ===============================
+RESPONSIVE DESIGN
+=============================== */
+
+@media (max-width: 1024px) {
+  .comparison-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .comparison-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 780px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .navbar a {
+    margin: 0 0.8rem;
+  }
+
+  .container {
+    padding: 1.2rem;
+    padding-bottom: 120px;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters select,
+  .filters button {
+    width: 100%;
+  }
+
+  #courses,
+  #courseList,
+  .quiz-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .course-card,
+  .quiz-card {
+    min-height: auto;
+    padding: 1.5rem;
+  }
+
+  #compareBtn,
+  .compare-btn-floating {
+    bottom: 1rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  #result th,
+  #result td {
+    padding: 0.85rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  #result th:first-child,
+  #result td:first-child {
+    min-width: 100px;
+  }
+
+  .comparison-card {
+    padding: 1.5rem;
+    min-width: auto;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .course-card h3,
+  .quiz-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .course-card .course-meta {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .comparison-card .attribute-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+
+  .comparison-card .attribute-row .value {
+    font-size: 1.1rem;
+  }
+}
+
+/* ===============================
+UTILITY CLASSES FOR BADGES
+=============================== */
+
+.badge {
+  display: inline-block;
+  background: #e2e8f0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-primary {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge-warning {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-purple {
+  background: #f3e8ff;
+  color: #7c3aed;
+}
+
+/* ===============================
+   FIX BUTTON SPACING + COLORS
+=============================== */
+
+.course-card .btn-group {
+  display: flex;
+  gap: 12px;              /* 🔥 adds space between buttons */
+  margin-top: 12px;
+}
+
+.course-card button {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: 0.25s;
+}
+
+/* VIEW COURSE BUTTON */
+.course-card .view-btn {
+  background: #0f172a;
+  color: white;
+}
+
+.course-card .view-btn:hover {
+  background: #1e293b;
+}
+
+/* ADD TO COURSE BUTTON */
+.course-card .add-btn {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: white;
+}
+
+.course-card .add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* ===============================
+SCROLLBAR (subtle)
+=============================== */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2ff;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #94a3b8, #64748b);
+  border-radius: 10px;
+  border: 2px solid #eef2ff;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #64748b, #475569);
+}
+
+/* ===============================
+ANIMATIONS
+=============================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.course-card,
+.quiz-card,
+.comparison-card {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Stagger animation for grid items */
+.course-card:nth-child(1),
+.quiz-card:nth-child(1) { animation-delay: 0.05s; }
+.course-card:nth-child(2),
+.quiz-card:nth-child(2) { animation-delay: 0.1s; }
+.course-card:nth-child(3),
+.quiz-card:nth-child(3) { animation-delay: 0.15s; }
+.course-card:nth-child(4),
+.quiz-card:nth-child(4) { animation-delay: 0.2s; }
+.course-card:nth-child(5),
+.quiz-card:nth-child(5) { animation-delay: 0.25s; }
+.course-card:nth-child(6),
+.quiz-card:nth-child(6) { animation-delay: 0.3s; }

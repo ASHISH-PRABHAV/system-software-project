@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quizzes</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===============================
+         NAVBAR
+    =============================== -->
+    <div class="navbar">
+        <div>E-Learning Platform</div>
+
+        <div>
+            <a href="courses.html">Courses</a>
+            <a href="compare.html">Compare</a>
+            <a href="quiz.html">Quizzes</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </div>
+
+    <!-- ===============================
+         MAIN CONTENT
+    =============================== -->
+    <div class="container">
+
+        <h2>Available Quizzes</h2>
+
+        <!-- QUIZ GRID -->
+        <div class="quiz-grid" id="quizList"></div>
+
+    </div>
+
+    <!-- ===============================
+         SCRIPT (API BASED)
+    =============================== -->
+    <script>
+
+        const API = "http://localhost:5000/api";
+        const quizList = document.getElementById("quizList");
+
+        fetch(API + "/quiz")
+            .then(res => res.json())
+            .then(data => {
+
+                if (!data || data.length === 0) {
+                    quizList.innerHTML = `<p class="empty-state">No quizzes available</p>`;
+                    return;
+                }
+
+                quizList.innerHTML = data.map(q => `
+                    <div class="quiz-card">
+                        <h3>${q.title}</h3>
+                        
+                        <p>${q.description || "Test your knowledge with this quiz."}</p>
+
+                        <div class="quiz-info">
+                            <span>🆔 ID: ${q.quiz_id}</span>
+                            <span>📊 ${q.level || "General"}</span>
+                        </div>
+
+                        <button class="take-quiz-btn" onclick="startQuiz(${q.quiz_id})">
+                            Start Quiz
+                        </button>
+                    </div>
+                `).join('');
+            })
+            .catch(err => {
+                console.error(err);
+                quizList.innerHTML = `<p class="empty-state">Error loading quizzes</p>`;
+            });
+
+        function startQuiz(id) {
+            window.location.href = `quizPlayer.html?quiz_id=${id}`;
+        }
+
+    </script>
+
+</body>
+
+</html>

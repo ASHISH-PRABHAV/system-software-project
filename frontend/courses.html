@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Courses</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div>E-Learning Platform</div>
+
+        <div>
+            <a href="courses.html">Courses</a>
+            <a href="compare.html">Compare</a>
+            <a href="quiz.html">quizzes</a>
+             <a href="dashboard.html">Dashboard</a>
+            
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h2>Available Courses</h2>
+
+        <div class="filters">
+
+            <label>Category:</label>
+            <select id="categoryFilter">
+                <option value="">All</option>
+            </select>
+
+            <label>Provider:</label>
+            <select id="providerFilter">
+                <option value="">All</option>
+            </select>
+
+            <button onclick="filterCourses()">Filter</button>
+
+        </div>
+
+        <br>
+
+        <div id="courses"></div>
+
+    </div>
+
+    <script src="js/courses.js" defer></script>
+
+</body>
+
+</html>

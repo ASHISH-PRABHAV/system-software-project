@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Player</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Extra styling for questions */
+        .question-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 2px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-card p {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: block;
+            background: #f8fafc;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            background: #e2e8f0;
+        }
+
+        .submit-btn {
+            margin-top: 1.5rem;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #059669, #047857);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===============================
+         NAVBAR
+    =============================== -->
+    <div class="navbar">
+        <div>E-Learning Platform</div>
+
+        <div>
+            <a href="courses.html">Courses</a>
+            <a href="compare.html">Compare</a>
+            <a href="quiz.html">Quizzes</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </div>
+
+    <!-- ===============================
+         MAIN CONTENT
+    =============================== -->
+    <div class="container">
+
+        <h2>Quiz</h2>
+
+        <div id="questions"></div>
+
+        <button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+
+    </div>
+
+    <!-- ===============================
+         SCRIPT (UNCHANGED LOGIC)
+    =============================== -->
+    <script>
+
+        const API = "http://localhost:5000/api";
+
+        const params = new URLSearchParams(window.location.search);
+        const quiz_id = params.get("quiz_id");
+
+        let answers = {};
+
+        fetch(`${API}/quiz/${quiz_id}`)
+            .then(res => res.json())
+            .then(data => {
+
+                const container = document.getElementById("questions");
+
+                if (!data || data.length === 0) {
+                    container.innerHTML = `<p class="empty-state">No questions found</p>`;
+                    return;
+                }
+
+                container.innerHTML = data.map(q => `
+                    <div class="question-card">
+                        <p>${q.question}</p>
+
+                        <label class="option">
+                            <input type="radio" name="q${q.question_id}" value="1">
+                            ${q.option1}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="q${q.question_id}" value="2">
+                            ${q.option2}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="q${q.question_id}" value="3">
+                            ${q.option3}
+                        </label>
+
+                        <label class="option">
+                            <input type="radio" name="q${q.question_id}" value="4">
+                            ${q.option4}
+                        </label>
+                    </div>
+                `).join('');
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById("questions").innerHTML =
+                    `<p class="empty-state">Error loading quiz</p>`;
+            });
+
+
+        function submitQuiz() {
+
+            document.querySelectorAll("input[type=radio]:checked").forEach(el => {
+                const qid = el.name.replace("q", "");
+                answers[qid] = el.value;
+            });
+
+            fetch(`${API}/quiz/submit`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    user_id: 1,   // temporary
+                    quiz_id,
+                    answers
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(`Score: ${data.score} / ${data.total}`);
+            });
+        }
+
+    </script>
+
+</body>
+
+</html>

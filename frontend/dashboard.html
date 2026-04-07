@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div>E-Learning Platform</div>
+
+        <div>
+            <a href="courses.html">Courses</a>
+            <a href="compare.html">Compare</a>
+            <a href="quiz.html">Quizzes</a>
+            <a href="dashboard.html">Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- ===============================
+             MY COURSES
+        =============================== -->
+        <h2>My Courses</h2>
+        <div id="myCourses" class="course-grid"></div>
+
+        <!-- ===============================
+             MY QUIZZES
+        =============================== -->
+        <h2>Recommended Quizzes</h2>
+        <div id="myQuizzes" class="quiz-grid"></div>
+
+    </div>
+
+    <script>
+
+        const API = "http://localhost:5000/api";
+        const userId = 1;
+
+        const courseContainer = document.getElementById("myCourses");
+        const quizContainer = document.getElementById("myQuizzes");
+
+        // ===============================
+        // LOAD USER COURSES
+        // ===============================
+        function loadCourses() {
+            fetch(`${API}/user-courses/${userId}`)
+                .then(res => res.json())
+                .then(data => {
+
+                    if (!data.length) {
+                        courseContainer.innerHTML = `<p class="empty-state">No courses added</p>`;
+                        return;
+                    }
+
+                    courseContainer.innerHTML = data.map(c => `
+                        <div class="course-card">
+                            <h3>${c.title}</h3>
+                            <p>${c.description || ""}</p>
+
+                            <button onclick="openCourse('${c.course_url}')">
+                                View Course
+                            </button>
+                        </div>
+                    `).join('');
+                });
+        }
+
+        function openCourse(url) {
+            if (url) window.open(url, "_blank");
+        }
+
+        // ===============================
+        // LOAD QUIZZES (AUTO FILTERED)
+        // ===============================
+        function loadQuizzes() {
+            fetch(`${API}/user-courses/quizzes/${userId}`)
+                .then(res => res.json())
+                .then(data => {
+
+                    if (!data.length) {
+                        quizContainer.innerHTML = `<p class="empty-state">No quizzes available</p>`;
+                        return;
+                    }
+
+                    quizContainer.innerHTML = data.map(q => `
+                        <div class="quiz-card">
+                            <h3>${q.title}</h3>
+
+                            <button onclick="startQuiz(${q.quiz_id})" class="take-quiz-btn">
+                                Start Quiz
+                            </button>
+                        </div>
+                    `).join('');
+                });
+        }
+
+        function startQuiz(id) {
+            window.location.href = `quizPlayer.html?quiz_id=${id}`;
+        }
+
+        // ===============================
+        // INIT
+        // ===============================
+        loadCourses();
+        loadQuizzes();
+
+        window.openCourse = openCourse;
+        window.startQuiz = startQuiz;
+
+    </script>
+
+</body>
+
+</html>
